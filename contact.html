@@ -241,37 +241,35 @@
                         <p class="text-gray-400 mb-10 font-light text-lg">Fill out the form below and we'll get back to
                             you asap!</p>
 
-                        <form action="https://formsubmit.co/rob@clickmediaandmarketing.com" method="POST"
-                            class="space-y-6 relative z-10">
-                            <!-- FormSubmit Configuration -->
-                            <input type="hidden" name="_subject" value="New Contact Request from Click Media Website!">
-                            <input type="hidden" name="_template" value="table">
-                            <input type="hidden" name="_next"
-                                value="https://www.clickmediaandmarketing.com/thank-you.html">
-                            <input type="hidden" name="_captcha" value="false">
+                        <form id="contact-form" action="/api/contact" method="POST" class="space-y-6 relative z-10">
+                            <div hidden>
+                                <label for="contact-company-confirm">Leave this field blank</label>
+                                <input type="text" id="contact-company-confirm" name="company_website_confirm"
+                                    tabindex="-1" autocomplete="off">
+                            </div>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div class="space-y-2">
                                     <label for="contact-name" class="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Your Name</label>
-                                    <input type="text" id="contact-name" name="name" autocomplete="name" required
+                                    <input type="text" id="contact-name" name="name" maxlength="120" autocomplete="name" required
                                         class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:outline-none focus:border-primary/50 focus:bg-white/5 focus:ring-1 focus:ring-primary/50 transition-all placeholder-gray-600 shadow-inner"
                                         placeholder="John Doe" />
                                 </div>
                                 <div class="space-y-2">
                                     <label for="contact-phone" class="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Phone Number</label>
-                                    <input type="tel" id="contact-phone" name="phone" autocomplete="tel" required
+                                    <input type="tel" id="contact-phone" name="phone" maxlength="50" autocomplete="tel" required
                                         class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:outline-none focus:border-primary/50 focus:bg-white/5 focus:ring-1 focus:ring-primary/50 transition-all placeholder-gray-600 shadow-inner"
                                         placeholder="(555) 123-4567" />
                                 </div>
                                 <div class="space-y-2">
                                     <label for="contact-email" class="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Email Address</label>
-                                    <input type="email" id="contact-email" name="email" autocomplete="email" required
+                                    <input type="email" id="contact-email" name="email" maxlength="254" autocomplete="email" required
                                         class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:outline-none focus:border-primary/50 focus:bg-white/5 focus:ring-1 focus:ring-primary/50 transition-all placeholder-gray-600 shadow-inner"
                                         placeholder="you@example.com" />
                                 </div>
                                 <div class="space-y-2">
                                     <label for="contact-website" class="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Current Website (Optional)</label>
-                                    <input type="url" id="contact-website" name="website"
+                                    <input type="url" id="contact-website" name="website" maxlength="2048"
                                         class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:outline-none focus:border-primary/50 focus:bg-white/5 focus:ring-1 focus:ring-primary/50 transition-all placeholder-gray-600 shadow-inner"
                                         placeholder="https://www.yourdomain.com" />
                                 </div>
@@ -281,7 +279,7 @@
                             <div class="space-y-2">
                                 <label for="contact-message" class="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Tell us
                                     what you're looking for</label>
-                                <textarea id="contact-message" name="message" required rows="5"
+                                <textarea id="contact-message" name="message" maxlength="5000" required rows="5"
                                     class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:outline-none focus:border-primary/50 focus:bg-white/5 focus:ring-1 focus:ring-primary/50 transition-all placeholder-gray-600 shadow-inner resize-none"
                                     placeholder="I'm interested in a website redesign and a new logo..."></textarea>
                             </div>
@@ -297,6 +295,7 @@
                                         class="absolute inset-0 bg-gradient-to-r from-red-600 to-rose-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
                                     </div>
                                 </button>
+                                <p id="contact-form-status" class="text-sm text-gray-300" role="status"></p>
                             </div>
                         </form>
                     </div>
@@ -451,6 +450,7 @@
             });
         }
     </script>
+    <script src="/contact-form.js" defer></script>
 </body>
 
 </html>
