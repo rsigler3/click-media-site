@@ -250,38 +250,38 @@
                                 value="https://www.clickmediaandmarketing.com/thank-you.html">
                             <input type="hidden" name="_captcha" value="false">
 
-                            <!-- Name & Phone -->
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div class="space-y-2">
-                                    <label class="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Your
-                                        Name</label>
-                                    <input type="text" name="name" required
+                                    <label for="contact-name" class="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Your Name</label>
+                                    <input type="text" id="contact-name" name="name" autocomplete="name" required
                                         class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:outline-none focus:border-primary/50 focus:bg-white/5 focus:ring-1 focus:ring-primary/50 transition-all placeholder-gray-600 shadow-inner"
                                         placeholder="John Doe" />
                                 </div>
                                 <div class="space-y-2">
-                                    <label class="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Phone
-                                        Number</label>
-                                    <input type="tel" name="phone" required
+                                    <label for="contact-phone" class="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Phone Number</label>
+                                    <input type="tel" id="contact-phone" name="phone" autocomplete="tel" required
                                         class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:outline-none focus:border-primary/50 focus:bg-white/5 focus:ring-1 focus:ring-primary/50 transition-all placeholder-gray-600 shadow-inner"
                                         placeholder="(555) 123-4567" />
                                 </div>
-                            </div>
-
-                            <!-- Current Website -->
-                            <div class="space-y-2">
-                                <label class="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Current
-                                    Website (Optional)</label>
-                                <input type="url" name="website"
-                                    class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:outline-none focus:border-primary/50 focus:bg-white/5 focus:ring-1 focus:ring-primary/50 transition-all placeholder-gray-600 shadow-inner"
-                                    placeholder="https://www.yourdomain.com" />
+                                <div class="space-y-2">
+                                    <label for="contact-email" class="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Email Address</label>
+                                    <input type="email" id="contact-email" name="email" autocomplete="email" required
+                                        class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:outline-none focus:border-primary/50 focus:bg-white/5 focus:ring-1 focus:ring-primary/50 transition-all placeholder-gray-600 shadow-inner"
+                                        placeholder="you@example.com" />
+                                </div>
+                                <div class="space-y-2">
+                                    <label for="contact-website" class="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Current Website (Optional)</label>
+                                    <input type="url" id="contact-website" name="website"
+                                        class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:outline-none focus:border-primary/50 focus:bg-white/5 focus:ring-1 focus:ring-primary/50 transition-all placeholder-gray-600 shadow-inner"
+                                        placeholder="https://www.yourdomain.com" />
+                                </div>
                             </div>
 
                             <!-- What are you looking for? -->
                             <div class="space-y-2">
-                                <label class="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Tell us
+                                <label for="contact-message" class="text-xs font-bold text-gray-500 uppercase tracking-widest pl-1">Tell us
                                     what you're looking for</label>
-                                <textarea name="message" required rows="5"
+                                <textarea id="contact-message" name="message" required rows="5"
                                     class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:outline-none focus:border-primary/50 focus:bg-white/5 focus:ring-1 focus:ring-primary/50 transition-all placeholder-gray-600 shadow-inner resize-none"
                                     placeholder="I'm interested in a website redesign and a new logo..."></textarea>
                             </div>
